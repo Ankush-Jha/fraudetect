@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Email Fraud Checker — Instantly verify if an email address is fraudulent, disposable, or suspicious.">
+  <title>Email Fraud Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+    <div class="card">
+      <div class="logo">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="url(#grad)"/>
+          <path d="M10 15L20 22L30 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="8" y="12" width="24" height="16" rx="3" stroke="white" stroke-width="2" fill="none"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <h1>Email Fraud Checker</h1>
+      <p class="subtitle">Enter an email address to instantly check if it's legitimate or potentially fraudulent.</p>
+
+      <form id="email-form" autocomplete="off">
+        <div class="input-group">
+          <input
+            type="email"
+            id="email-input"
+            placeholder="e.g. someone@example.com"
+            required
+            autofocus
+          >
+          <button type="submit" id="check-btn">
+            <span class="btn-text">Check</span>
+            <span class="btn-loader" hidden>
+              <svg class="spinner" viewBox="0 0 24 24" width="20" height="20">
+                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </form>
+
+      <div id="result" class="result" hidden>
+        <div class="result-header">
+          <div class="result-icon" id="result-icon"></div>
+          <div>
+            <h2 id="result-title"></h2>
+            <p id="result-email" class="result-email"></p>
+          </div>
+        </div>
+        <div class="result-details" id="result-details"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Powered by <a href="https://www.disify.com/" target="_blank" rel="noopener">Disify API</a> &middot; No data stored</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
